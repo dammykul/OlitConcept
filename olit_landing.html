@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olit Concept – The Phone Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#D31A1A;--red-glow:rgba(211,26,26,0.35);--red-soft:rgba(211,26,26,0.08);
+  --bg:#0A0A0A;--bg2:#111111;--bg3:#161616;--bg4:#1C1C1C;
+  --silver:#C0C0C0;--silver-dim:#888;--white:#F5F5F5;
+  --border:rgba(255,255,255,0.07);--border-red:rgba(211,26,26,0.3);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;background:rgba(10,10,10,0.82);backdrop-filter:blur(20px);border-bottom:0.5px solid var(--border)}
+.logo-nav{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-nav img{height:42px;width:auto;object-fit:contain;filter:drop-shadow(0 0 8px rgba(211,26,26,0.5))}
+.logo-tagline{font-family:'Inter',sans-serif;font-size:9px;font-weight:600;color:var(--silver-dim);letter-spacing:3px;text-transform:uppercase}
+nav ul{display:flex;gap:36px;list-style:none}
+nav ul a{color:var(--silver-dim);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.5px;transition:color .2s}
+nav ul a:hover{color:var(--white)}
+.nav-cta{background:var(--red);color:#fff;border:none;padding:10px 22px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:0.3px;transition:opacity .2s;text-decoration:none}
+.nav-cta:hover{opacity:0.85}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:120px 5% 80px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%, rgba(211,26,26,0.13) 0%, transparent 70%),radial-gradient(ellipse 40% 40% at 80% 60%, rgba(211,26,26,0.06) 0%, transparent 60%),var(--bg)}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:80px 80px}
+/* hero flyer: right-side decorative image */
+.hero-side-img{position:absolute;right:0;top:0;bottom:0;width:38%;object-fit:cover;opacity:0.18;display:none;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:760px}
+/* big logo in hero */
+.hero-logo-wrap{margin-bottom:24px}
+.hero-logo-wrap img{height:90px;width:auto;object-fit:contain;filter:drop-shadow(0 0 20px rgba(211,26,26,0.5));display:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--red-soft);border:0.5px solid var(--border-red);color:var(--red);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:40px;margin-bottom:24px}
+.badge-dot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5.5vw,74px);line-height:1.06;color:var(--white);margin-bottom:10px}
+h1 .red{color:var(--red)}
+.hero-sub{font-size:clamp(13px,1.8vw,16px);color:var(--silver-dim);font-weight:300;letter-spacing:0.5px;margin-bottom:14px}
+.tagline{font-size:clamp(11px,1.4vw,14px);color:var(--silver-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:38px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.tagline span{color:var(--silver)}
+.tagline-sep{color:var(--red);font-size:10px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:#fff;padding:14px 32px;border-radius:8px;font-size:14px;font-weight:600;border:none;cursor:pointer;letter-spacing:0.3px;transition:all .2s;text-decoration:none;display:inline-block;box-shadow:0 0 30px var(--red-glow)}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--white);padding:14px 32px;border-radius:8px;font-size:14px;font-weight:500;border:0.5px solid rgba(255,255,255,0.2);cursor:pointer;letter-spacing:0.3px;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.4)}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:56px;flex-wrap:wrap;padding-top:36px;border-top:0.5px solid var(--border)}
+.stat-n{font-size:28px;font-weight:700;color:var(--white)}
+.stat-n span{color:var(--red)}
+.stat-l{font-size:11px;color:var(--silver-dim);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+/* SECTIONS */
+section{padding:100px 5%}
+.sec-label{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(26px,3.8vw,42px);line-height:1.12;margin-bottom:16px}
+.sec-desc{font-size:15px;color:var(--silver-dim);line-height:1.7;max-width:560px}
+
+/* SERVICES */
+#services{background:var(--bg2)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;margin-top:60px}
+.svc-card{background:var(--bg3);padding:40px 32px;position:relative;overflow:hidden;border:0.5px solid var(--border);transition:all .3s;cursor:default}
+.svc-card:hover{background:var(--bg4);border-color:var(--border-red)}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-icon{width:52px;height:52px;background:var(--red-soft);border:0.5px solid var(--border-red);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:24px}
+.svc-title{font-size:17px;font-weight:600;margin-bottom:10px;color:var(--white)}
+.svc-desc{font-size:13px;color:var(--silver-dim);line-height:1.65}
+.svc-price{font-size:11px;color:var(--red);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:16px}
+
+/* ABOUT / SHOP */
+#about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img-wrap{position:relative;border-radius:16px;overflow:hidden;border:0.5px solid var(--border)}
+.about-img-wrap img{width:100%;height:420px;object-fit:cover;display:none}
+.about-img-placeholder{width:100%;height:420px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:48px;color:var(--silver-dim)}
+.about-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(211,26,26,0.12),transparent 60%);pointer-events:none}
+.about-badge-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.abadge{background:var(--bg3);border:0.5px solid var(--border-red);color:var(--red);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:4px}
+
+/* WHY */
+#why{background:var(--bg2)}
+.why-2col{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.why-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:12px;padding:28px 24px;transition:border-color .25s}
+.why-card:hover{border-color:var(--border-red)}
+.why-num{font-size:32px;font-weight:700;color:var(--red);opacity:0.3;font-family:'Playfair Display',serif;margin-bottom:8px}
+.why-card h3{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--white)}
+.why-card p{font-size:12px;color:var(--silver-dim);line-height:1.6}
+/* repair promo image */
+.repair-promo-img-wrap{border-radius:16px;overflow:hidden;border:0.5px solid var(--border);position:relative}
+.repair-promo-img-wrap img{width:100%;height:460px;object-fit:cover;display:none}
+.repair-promo-img-wrap .placeholder{width:100%;height:460px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:48px}
+
+/* PRODUCTS */
+#products{background:var(--bg)}
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;flex-wrap:wrap;gap:20px}
+/* inventory real photo banner */
+.inventory-banner{width:100%;height:220px;border-radius:12px;overflow:hidden;border:0.5px solid var(--border);margin-bottom:32px;position:relative}
+.inventory-banner img{width:100%;height:100%;object-fit:cover;display:none}
+.inventory-banner .placeholder{width:100%;height:100%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--silver-dim)}
+.inventory-banner::after{content:'Our Live Inventory';position:absolute;bottom:16px;left:20px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+.filter-tabs{display:flex;gap:4px;background:var(--bg3);padding:4px;border-radius:8px;border:0.5px solid var(--border)}
+.f-tab{padding:8px 18px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;border:none;background:transparent;color:var(--silver-dim)}
+.f-tab.active{background:var(--red);color:#fff}
+.f-tab:not(.active):hover{color:var(--white);background:rgba(255,255,255,0.05)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.prod-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;overflow:hidden;transition:all .25s;cursor:pointer}
+.prod-card:hover{transform:translateY(-3px);border-color:var(--border-red)}
+.prod-img{height:148px;background:linear-gradient(135deg,#1a1a1a,#222);display:flex;align-items:center;justify-content:center;font-size:48px;border-bottom:0.5px solid var(--border);position:relative}
+.prod-badge{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.prod-info{padding:14px}
+.prod-name{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--white)}
+.prod-spec{font-size:11px;color:var(--silver-dim);margin-bottom:10px}
+.prod-price{font-size:15px;font-weight:700;color:var(--red)}
+.prod-cta{display:block;width:100%;padding:8px;background:transparent;border:0.5px solid var(--border-red);border-radius:6px;color:var(--red);font-size:11px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:8px}
+.prod-cta:hover{background:var(--red);color:#fff}
+
+/* REPAIR BOOKING */
+#repair{background:var(--bg2);position:relative;overflow:hidden}
+#repair::before{content:'';position:absolute;left:-200px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle, rgba(211,26,26,0.06), transparent 70%)}
+.repair-wrap{background:var(--bg3);border:0.5px solid var(--border);border-radius:16px;padding:56px;max-width:900px;margin:56px auto 0;position:relative}
+.repair-wrap::before{content:'';position:absolute;top:0;left:40px;right:40px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.repair-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--silver-dim)}
+.form-group input,.form-group select,.form-group textarea{background:var(--bg4);border:0.5px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px 15px;font-size:14px;color:var(--white);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.2)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--red)}
+.form-group select{appearance:none;cursor:pointer}
+.form-group select option{background:var(--bg3)}
+.form-group textarea{resize:vertical;min-height:90px}
+.submit-row{margin-top:6px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.submit-note{font-size:12px;color:var(--silver-dim)}
+
+/* LOCATIONS */
+#locations{background:var(--bg)}
+.loc-header-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:48px}
+.sign-img-wrap{border-radius:14px;overflow:hidden;border:0.5px solid var(--border)}
+.sign-img-wrap img{width:100%;height:280px;object-fit:cover;display:none}
+.sign-img-wrap .placeholder{width:100%;height:280px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--silver-dim)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.loc-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:30px;transition:border-color .25s;position:relative;overflow:hidden}
+.loc-card:hover{border-color:var(--border-red)}
+.loc-tag{display:inline-block;background:var(--red-soft);border:0.5px solid var(--border-red);color:var(--red);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:14px}
+.loc-city{font-size:20px;font-weight:700;color:var(--white);margin-bottom:6px}
+.loc-addr{font-size:13px;color:var(--silver-dim);line-height:1.6;margin-bottom:18px}
+.loc-contacts{display:flex;flex-direction:column;gap:8px}
+.loc-line{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--silver)}
+.loc-icon{width:28px;height:28px;background:var(--red-soft);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+/* CONTACT */
+#contact{background:var(--bg2);text-align:center}
+.contact-inner{max-width:640px;margin:0 auto}
+.social-row{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.social-btn{display:flex;align-items:center;gap:10px;background:var(--bg3);border:0.5px solid var(--border);border-radius:8px;padding:13px 22px;text-decoration:none;color:var(--white);font-size:13px;font-weight:500;transition:all .25s}
+.social-btn:hover{border-color:var(--border-red);background:var(--bg4)}
+.social-icon{font-size:20px}
+.ceo-strip{margin-top:48px;padding:26px 30px;background:var(--bg3);border:0.5px solid var(--border);border-radius:12px;display:flex;align-items:center;gap:22px;text-align:left}
+.ceo-avatar{width:54px;height:54px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
+.ceo-name{font-size:16px;font-weight:600;color:var(--white)}
+.ceo-role{font-size:11px;color:var(--red);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-top:2px}
+.ceo-email{font-size:12px;color:var(--silver-dim);margin-top:4px}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:0.5px solid var(--border);padding:36px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.foot-logo img{height:32px;width:auto;object-fit:contain;filter:drop-shadow(0 0 6px rgba(211,26,26,0.4));display:none}
+.foot-logo-fallback{font-family:'Playfair Display',serif;font-size:20px;color:var(--red)}
+.foot-text{font-size:12px;color:var(--silver-dim)}
+.foot-nums{display:flex;gap:16px;flex-wrap:wrap}
+.foot-num{font-size:12px;color:var(--silver);font-weight:500}
+
+.red-line{height:1px;background:linear-gradient(90deg,transparent,var(--red) 50%,transparent);margin:0 5%}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  nav ul{display:none}
+  .about-grid,.why-2col,.loc-header-row{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .repair-form{grid-template-columns:1fr}
+  .loc-grid{grid-template-columns:1fr}
+  .repair-wrap{padding:28px 20px}
+  .ceo-strip{flex-direction:column;text-align:center}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-nav">
+    <img id="nav-logo" alt="Olit Concepts Logo">
+    <span class="logo-tagline">The Phone Hub</span>
+  </a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Phones</a></li>
+    <li><a href="#repair">Repairs</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#repair" class="nav-cta">Book a Repair</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <img id="hero-flyer" class="hero-side-img" alt="">
+  <div class="hero-content reveal">
+    <div class="hero-logo-wrap">
+      <img id="hero-logo" alt="Olit Concept">
+    </div>
+    <div class="hero-badge"><span class="badge-dot"></span>Nigeria's Premier Phone Hub</div>
+    <h1>The Future of<br><span class="red">Phone Care</span></h1>
+    <p class="hero-sub">Premium repairs, quality devices, fast turnaround — while you wait.</p>
+    <div class="tagline">
+      <span>We Fix</span><span class="tagline-sep">✦</span>
+      <span>We Buy</span><span class="tagline-sep">✦</span>
+      <span>We Sell</span><span class="tagline-sep">✦</span>
+      <span>We Swap</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#repair" class="btn-primary">Book a Repair</a>
+      <a href="#products" class="btn-outline">Browse Phones</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">5000<span>+</span></div><div class="stat-l">Devices Repaired</div></div>
+      <div><div class="stat-n">2<span>+</span></div><div class="stat-l">Store Locations</div></div>
+      <div><div class="stat-n">100<span>%</span></div><div class="stat-l">Same-Day Service</div></div>
+      <div><div class="stat-n">24h</div><div class="stat-l">Turnaround Time</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="red-line"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="sec-label">What We Do</div>
+    <div class="sec-title">Expert Services,<br>Unbeatable Speed</div>
+    <p class="sec-desc">From a cracked screen to a full motherboard swap — we handle it all with precision and care.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="svc-card"><div class="svc-icon">🔧</div><div class="svc-title">Screen Repair</div><div class="svc-desc">Cracked or shattered displays replaced with OEM-quality glass. iPhones, Samsung, Tecno & more.</div><div class="svc-price">From ₦8,000</div></div>
+    <div class="svc-card"><div class="svc-icon">🔋</div><div class="svc-title">Battery Replacement</div><div class="svc-desc">Restore full power capacity with genuine replacement batteries. Fast 30-minute swap.</div><div class="svc-price">From ₦5,500</div></div>
+    <div class="svc-card"><div class="svc-icon">💧</div><div class="svc-title">Water Damage</div><div class="svc-desc">Emergency recovery for water-damaged devices. Ultrasonic cleaning and board-level repair.</div><div class="svc-price">From ₦12,000</div></div>
+    <div class="svc-card"><div class="svc-icon">📱</div><div class="svc-title">Buy & Sell</div><div class="svc-desc">Get the best value for your old phone. We offer competitive prices for trade-ins and buybacks.</div><div class="svc-price">Best Market Rate</div></div>
+    <div class="svc-card"><div class="svc-icon">🔄</div><div class="svc-title">Phone Swap</div><div class="svc-desc">Upgrade by swapping your current phone. Quick, fair, and transparent valuations.</div><div class="svc-price">Fair Valuations</div></div>
+    <div class="svc-card"><div class="svc-icon">⚙️</div><div class="svc-title">Software & Unlock</div><div class="svc-desc">Factory unlocking, OS flashing, virus removal, iCloud bypass and data recovery.</div><div class="svc-price">From ₦3,000</div></div>
+  </div>
+</section>
+
+<!-- ABOUT / SHOP -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-img-wrap">
+      <div class="about-img-placeholder" id="shop-placeholder">🏪</div>
+      <img id="shop-img" alt="Olit Concept Store Interior">
+    </div>
+    <div>
+      <div class="sec-label">Our Store</div>
+      <div class="sec-title">Walk In,<br>Walk Out Fixed</div>
+      <p class="sec-desc">Our stores are stocked with the latest devices and equipped with professional repair benches. No waiting weeks — most repairs are done within the hour.</p>
+      <div class="about-badge-strip">
+        <span class="abadge">iPhones</span>
+        <span class="abadge">Samsung</span>
+        <span class="abadge">Infinix</span>
+        <span class="abadge">Tecno</span>
+        <span class="abadge">Accessories</span>
+        <span class="abadge">Repairs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-2col reveal">
+    <div>
+      <div class="sec-label">Why Olit Concept</div>
+      <div class="sec-title">We Fix It<br>While You Wait</div>
+      <p class="sec-desc" style="margin-bottom:28px">Certified technicians, genuine parts, and a no-nonsense policy on quality and speed.</p>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-num">01</div><h3>Certified Technicians</h3><p>Expert-trained professionals across all major phone brands.</p></div>
+        <div class="why-card"><div class="why-num">02</div><h3>Genuine Parts Only</h3><p>OEM-grade or premium quality replacements — no shortcuts.</p></div>
+        <div class="why-card"><div class="why-num">03</div><h3>90-Day Warranty</h3><p>Every repair backed by a full 90-day parts & labour warranty.</p></div>
+        <div class="why-card"><div class="why-num">04</div><h3>Transparent Pricing</h3><p>Free diagnosis, clear quote upfront. No hidden fees, ever.</p></div>
+      </div>
+    </div>
+    <div class="repair-promo-img-wrap">
+      <div class="placeholder" id="repair-promo-placeholder">🛠️</div>
+      <img id="repair-promo-img" alt="Phone Repair Service">
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="sec-label">Our Inventory</div>
+      <div class="sec-title">Premium Devices</div>
+    </div>
+    <div class="filter-tabs">
+      <button class="f-tab active" onclick="filterProducts('all',this)">All</button>
+      <button class="f-tab" onclick="filterProducts('iphone',this)">iPhone</button>
+      <button class="f-tab" onclick="filterProducts('android',this)">Android</button>
+      <button class="f-tab" onclick="filterProducts('accessories',this)">Accessories</button>
+    </div>
+  </div>
+  <div class="inventory-banner reveal">
+    <div class="placeholder" id="inventory-placeholder">📱</div>
+    <img id="inventory-img" alt="Olit Concept Phone Inventory">
+  </div>
+  <div class="products-grid reveal" id="prod-grid"></div>
+</section>
+
+<!-- REPAIR BOOKING -->
+<section id="repair">
+  <div class="reveal" style="text-align:center">
+    <div class="sec-label">Book Online</div>
+    <div class="sec-title">Schedule a Repair</div>
+    <p class="sec-desc" style="margin:0 auto;text-align:center">Drop your details and we'll confirm your slot within the hour.</p>
+  </div>
+  <div class="repair-wrap reveal">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+      <div style="width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 1.8s infinite"></div>
+      <span style="font-size:12px;color:var(--red);font-weight:600;letter-spacing:1px;text-transform:uppercase">Available Now</span>
+    </div>
+    <p style="font-size:14px;color:var(--silver-dim)">Fill the form below or call <strong style="color:var(--white)">08130060812</strong> directly.</p>
+    <div class="repair-form">
+      <div class="form-group"><label>Full Name</label><input id="f-name" type="text" placeholder="e.g. Bolu Adeyemi"></div>
+      <div class="form-group"><label>Phone Number</label><input id="f-phone" type="tel" placeholder="e.g. 0812 000 0000"></div>
+      <div class="form-group"><label>Device Model</label><input id="f-device" type="text" placeholder="e.g. iPhone 13 Pro"></div>
+      <div class="form-group">
+        <label>Issue Type</label>
+        <select id="f-issue">
+          <option value="">Select issue...</option>
+          <option>Cracked / Broken Screen</option>
+          <option>Battery Not Charging</option>
+          <option>Water Damage</option>
+          <option>Software / Unlock Issue</option>
+          <option>Camera Not Working</option>
+          <option>Speaker / Mic Problem</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Location</label>
+        <select id="f-location">
+          <option value="">Select branch...</option>
+          <option>Mayfair, Ile-Ife — Osun State</option>
+          <option>Dawaki, Abuja — FCT</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Preferred Date</label><input id="f-date" type="date"></div>
+      <div class="form-group full"><label>Additional Notes</label><textarea id="f-notes" placeholder="Describe the problem in more detail (optional)..."></textarea></div>
+      <div class="form-group full submit-row">
+        <button class="btn-primary" id="submit-btn" onclick="submitBooking()">Submit Booking Request</button>
+        <span class="submit-note">🔒 Your info is safe with us</span>
+      </div>
+    </div>
+    <div id="booking-msg" style="margin-top:16px;display:none;padding:14px 20px;background:rgba(26,211,100,0.08);border:0.5px solid rgba(26,211,100,0.3);border-radius:8px;color:#1AD364;font-size:14px">
+      ✅ Booking received! We'll call you within the hour to confirm.
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+  <div class="loc-header-row reveal">
+    <div>
+      <div class="sec-label">Find Us</div>
+      <div class="sec-title">Two Locations,<br>One Standard</div>
+      <p class="sec-desc">Walk in anytime — no appointment needed for most repairs.</p>
+    </div>
+    <div class="sign-img-wrap">
+      <div class="placeholder" id="sign-placeholder">🏷️</div>
+      <img id="sign-img" alt="Olit Concept Sign">
+    </div>
+  </div>
+  <div class="loc-grid reveal">
+    <div class="loc-card">
+      <div class="loc-tag">📍 Flagship</div>
+      <div class="loc-city">Ile-Ife, Osun State</div>
+      <div class="loc-addr">Lawyer Oladapo Complex, besides Country Kitchen, Mayfair, Ile-Ife, Osun State, Nigeria.</div>
+      <div class="loc-contacts">
+        <div class="loc-line"><div class="loc-icon">📞</div>08130060812</div>
+        <div class="loc-line"><div class="loc-icon">📞</div>09161468759</div>
+        <div class="loc-line"><div class="loc-icon">✉️</div>olitconceptbusiness@gmail.com</div>
+      </div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-tag">📍 Branch</div>
+      <div class="loc-city">Dawaki, Abuja</div>
+      <div class="loc-addr">Dawaki, Federal Capital Territory, Abuja, Nigeria.</div>
+      <div class="loc-contacts">
+        <div class="loc-line"><div class="loc-icon">📞</div>08130060812</div>
+        <div class="loc-line"><div class="loc-icon">📞</div>09161468759</div>
+        <div class="loc-line"><div class="loc-icon">✉️</div>olitconceptbusiness@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="sec-label">Stay Connected</div>
+    <div class="sec-title">Follow Olit Concept</div>
+    <p class="sec-desc" style="margin:0 auto;text-align:center">Get repair tips, deals, and new stock updates on our social channels.</p>
+    <div class="social-row">
+      <a href="https://www.tiktok.com/@olit.concept?_r=1&_t=ZS-96tiXB3kNfh" class="social-btn" target="_blank"><span class="social-icon">🎵</span>TikTok @olit.concept</a>
+      <a href="https://www.instagram.com/tayo__adelakin?igsh=MWJ6dnY0dWxpdmcxNQ%3D%3D&utm_source=qr" class="social-btn" target="_blank"><span class="social-icon">📸</span>Instagram @tayo__adelakin</a>
+      <a href="mailto:olitconceptbusiness@gmail.com" class="social-btn"><span class="social-icon">✉️</span>Email Us</a>
+      <a href="https://wa.me/2348130060812" class="social-btn" target="_blank"><span class="social-icon">💬</span>WhatsApp Us</a>
+    </div>
+    <div class="ceo-strip reveal">
+      <div class="ceo-avatar">AA</div>
+      <div>
+        <div class="ceo-name">Adelakin Ayuba A.</div>
+        <div class="ceo-role">Chief Executive Officer</div>
+        <div class="ceo-email">olitconceptbusiness@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="red-line"></div>
+
+<footer>
+  <div class="foot-logo">
+    <img id="foot-logo" alt="Olit Concept">
+    <span class="foot-logo-fallback" id="foot-fallback">Olit</span>
+  </div>
+  <div class="foot-text">© 2025 Olit Concept. The Phone Hub. All rights reserved.</div>
+  <div class="foot-nums">
+    <span class="foot-num">📞 08130060812</span>
+    <span class="foot-num">📞 09161468759</span>
+  </div>
+</footer>
+
+<script>
+const prods=[
+  {n:"iPhone 15 Pro",s:"256GB · Titanium",p:"₦780,000",b:"New",c:"iphone",e:"📱"},
+  {n:"iPhone 14",s:"128GB · Midnight",p:"₦520,000",b:"",c:"iphone",e:"📱"},
+  {n:"iPhone 12",s:"64GB · Red · Refurb",p:"₦280,000",b:"Hot",c:"iphone",e:"📱"},
+  {n:"iPhone XR",s:"64GB · White · Refurb",p:"₦185,000",b:"",c:"iphone",e:"📱"},
+  {n:"Samsung S24",s:"256GB · Phantom Black",p:"₦620,000",b:"New",c:"android",e:"📲"},
+  {n:"Infinix Note 40",s:"256GB · Titanium",p:"₦145,000",b:"",c:"android",e:"📲"},
+  {n:"Tecno Camon 30",s:"128GB · Basalt Black",p:"₦118,000",b:"",c:"android",e:"📲"},
+  {n:"Tempered Glass",s:"Universal · 2-Pack",p:"₦1,500",b:"",c:"accessories",e:"🛡️"},
+  {n:"MagSafe Charger",s:"15W · USB-C",p:"₦12,000",b:"",c:"accessories",e:"⚡"},
+];
+
+function renderProducts(f){
+  const g=document.getElementById('prod-grid');
+  const items=f==='all'?prods:prods.filter(p=>p.c===f);
+  g.innerHTML=items.map(p=>`
+    <div class="prod-card">
+      <div class="prod-img">${p.e}${p.b?`<span class="prod-badge">${p.b}</span>`:''}</div>
+      <div class="prod-info">
+        <div class="prod-name">${p.n}</div>
+        <div class="prod-spec">${p.s}</div>
+        <div class="prod-price">${p.p}</div>
+        <button class="prod-cta" onclick="inquire('${p.n}')">Inquire / Order</button>
+      </div>
+    </div>`).join('');
+}
+
+function filterProducts(cat,btn){
+  document.querySelectorAll('.f-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function inquire(name){
+  window.open(`https://wa.me/2348130060812?text=Hi%20Olit%20Concept!%20I%27m%20interested%20in%20the%20${encodeURIComponent(name)}.%20Is%20it%20available%3F`,'_blank');
+}
+
+function submitBooking(){
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const device=document.getElementById('f-device').value.trim();
+  const issue=document.getElementById('f-issue').value;
+  const loc=document.getElementById('f-location').value;
+  const date=document.getElementById('f-date').value;
+  const notes=document.getElementById('f-notes').value.trim();
+  if(!name||!phone||!device||!issue||!loc){
+    alert('Please fill in all required fields.');return;
+  }
+  const body=`New Repair Booking from Olit Concept Website%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ADevice: ${encodeURIComponent(device)}%0AIssue: ${encodeURIComponent(issue)}%0ALocation: ${encodeURIComponent(loc)}%0ADate: ${encodeURIComponent(date||'Not specified')}%0ANotes: ${encodeURIComponent(notes||'None')}`;
+  window.open(`mailto:olitconceptbusiness@gmail.com?subject=New%20Repair%20Booking%20-%20${encodeURIComponent(name)}&body=${body}`);
+  document.getElementById('booking-msg').style.display='block';
+  document.getElementById('submit-btn').textContent='Request Sent ✓';
+  document.getElementById('submit-btn').style.opacity='0.6';
+}
+
+// Load images
+async function loadImages(){
+  const toB64=buf=>{let s='',b=new Uint8Array(buf);for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s)};
+  const load=async(fname,type='image/jpeg')=>{
+    try{const buf=await window.fs.readFile(fname);return`data:${type};base64,${toB64(buf)}`;}
+    catch(e){return null;}
+  };
+
+  const show=(id,src,placeholderId)=>{
+    if(!src)return;
+    const el=document.getElementById(id);
+    if(el){el.src=src;el.style.display='block';}
+    if(placeholderId){
+      const ph=document.getElementById(placeholderId);
+      if(ph)ph.style.display='none';
+    }
+  };
+
+  const [s1,s2,s3,s4,s5,s6]=await Promise.all([
+    load('image_1.jpeg'),load('image_2.jpeg'),load('image_3.jpeg'),
+    load('image_4.jpeg'),load('image_5.jpeg'),load('image_6.jpeg')
+  ]);
+
+  // Logo everywhere
+  if(s1){
+    ['nav-logo','hero-logo'].forEach(id=>show(id,s1,null));
+    document.getElementById('hero-logo').style.display='block';
+    show('foot-logo',s1,null);
+    const fb=document.getElementById('foot-fallback');
+    if(fb)fb.style.display='none';
+  }
+
+  // Hero side flyer (image 2 — branding flyer)
+  if(s2){const el=document.getElementById('hero-flyer');if(el){el.src=s2;el.style.display='block';}}
+
+  // Shop interior (image 3)
+  show('shop-img',s3,'shop-placeholder');
+
+  // Sign plaque (image 4) in locations
+  show('sign-img',s4,'sign-placeholder');
+
+  // Repair promo (image 5) in why section
+  show('repair-promo-img',s5,'repair-promo-placeholder');
+
+  // Inventory photo (image 6) in products
+  show('inventory-img',s6,'inventory-placeholder');
+}
+loadImages();
+
+renderProducts('all');
+
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
